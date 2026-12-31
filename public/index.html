@@ -2,8 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#050b16">
-  <meta name="description" content="Washington - your personal AI assistant.">
+  <meta name="theme-color" content="#050b16"><meta name="description" content="Washington - your personal AI command centre.">
   <title>WASHINGTON | Personal AI</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -19,7 +18,7 @@
     <section class="hero">
       <div class="eyebrow"><span></span> YOUR AI. YOUR COMMAND.</div>
       <h1>GOOD TO SEE YOU<span>.</span></h1>
-      <p class="subtitle">I'm Washington. What shall we make happen?</p>
+      <p class="subtitle">I'm Washington. Ready when you are.</p>
       <div class="core-wrap">
         <div class="orbit orbit-a"></div><div class="orbit orbit-b"></div>
         <div class="core" id="core"><div class="core-inner"><span class="core-w">W</span><span class="core-label">W.AI</span></div></div>
@@ -28,24 +27,34 @@
     </section>
     <section class="workspace">
       <div class="section-heading"><span>01 / COMMAND CONSOLE</span><span class="live-tag">● LIVE INTERFACE</span></div>
+      <div class="control-strip">
+        <label class="switch-label"><input type="checkbox" id="voiceToggle" checked><span class="switch"></span><span>MALE VOICE</span></label>
+        <label class="switch-label"><input type="checkbox" id="memoryToggle"><span class="switch"></span><span>LOCAL MEMORY</span></label>
+        <button id="clearMemory" class="text-button" type="button">CLEAR MEMORY</button>
+      </div>
       <div class="chat-panel">
         <div class="messages" id="messages" aria-live="polite">
-          <div class="message assistant"><div class="avatar">W</div><div class="bubble"><b>WASHINGTON</b><p>Systems online. I'm ready when you are. Ask me anything.</p></div></div>
+          <div class="message assistant"><div class="avatar">W</div><div class="bubble"><b>WASHINGTON</b><p>Systems online. I can help you think, learn, plan and build. What is the mission?</p></div></div>
         </div>
         <form id="chatForm" class="composer">
           <input id="messageInput" maxlength="4000" autocomplete="off" placeholder="Give Washington a command..." aria-label="Your message">
-          <button class="mic-button" id="micButton" type="button" title="Speak to Washington" aria-label="Speak"><span>🎙</span></button>
+          <button class="mic-button" id="micButton" type="button" title="Speak to Washington" aria-label="Speak">🎙</button>
           <button class="send-button" type="submit" aria-label="Send message">➤</button>
         </form>
-        <div class="composer-note">ENTER TO SEND <span>•</span> VOICE INPUT REQUIRES BROWSER SUPPORT</div>
+        <div class="composer-note">ENTER TO SEND <span>•</span> USE THE MIC TO SPEAK</div>
       </div>
     </section>
     <section class="quick-grid">
-      <button class="quick-card" data-prompt="Introduce yourself and explain what you can help me with."><span>◈</span><b>MEET WASHINGTON</b><small>Get to know your AI</small></button>
+      <button class="quick-card" data-prompt="Introduce yourself and explain what you can help me with."><span>◈</span><b>MEET WASHINGTON</b><small>Explore your assistant</small></button>
       <button class="quick-card" data-prompt="Help me plan my day with a clear, practical checklist."><span>⌁</span><b>PLAN MY DAY</b><small>Organise your priorities</small></button>
       <button class="quick-card" data-prompt="Teach me something fascinating in a simple way."><span>✧</span><b>LEARN SOMETHING</b><small>Explore a new idea</small></button>
     </section>
-    <footer><span>WASHINGTON AI <span class="muted">/</span> BUILD 001</span><span>BUILT FOR THE FUTURE</span></footer>
+    <section class="tasks-panel">
+      <div class="section-heading"><span>02 / MISSION LIST</span><span class="live-tag">LOCAL TASKS</span></div>
+      <form id="taskForm" class="task-form"><input id="taskInput" maxlength="160" placeholder="Add a mission or reminder..." aria-label="New task"><button class="send-button" type="submit" aria-label="Add task">＋</button></form>
+      <ul id="taskList" class="task-list"><li class="empty-task">No missions yet. Add your first task above.</li></ul>
+    </section>
+    <footer><span>WASHINGTON AI <span class="muted">/</span> BUILD 002</span><span>BUILT FOR THE FUTURE</span></footer>
   </main>
   <script src="/app.js"></script>
 </body>
