@@ -1,13 +1,14 @@
 # WASHINGTON AI
 
-A futuristic, voice-enabled personal AI assistant starter project.
+Washington is a futuristic personal AI assistant with a JARVIS-inspired command-centre interface.
 
-## Features
-- Responsive sci-fi command-centre interface
-- AI chat powered by the OpenAI API (server-side; the key is never sent to the browser)
-- Browser speech recognition where supported
-- Conversation context during a session
-- API health check and basic request rate limiting
+## Current capabilities
+- AI conversation through the OpenAI API; API credentials remain on the server.
+- Browser speech input where supported by the browser.
+- Spoken responses with a low-pitched voice preference. The exact male voice depends on the voices installed on the user's device; browser voice lists differ.
+- Optional local conversation memory. When enabled, recent messages are stored in this browser's local storage and sent to the AI endpoint as context. Disable it or use **CLEAR MEMORY** to erase the saved snippets from this browser.
+- A local mission/task list stored in the browser.
+- Responsive interface, health endpoint and basic API rate limiting.
 
 ## Requirements
 - Node.js 20 or newer
@@ -17,20 +18,28 @@ A futuristic, voice-enabled personal AI assistant starter project.
 1. Clone this repository.
 2. Install dependencies: `npm install`
 3. Copy `.env.example` to `.env`.
-4. Put your API key in `OPENAI_API_KEY` in `.env`.
+4. Add your key to `OPENAI_API_KEY` in `.env`.
 5. Start Washington: `npm start`
 6. Open `http://localhost:3000`.
 
-Set `OPENAI_MODEL` to a model available to your API account if the default is not enabled.
+Set `OPENAI_MODEL` to a model enabled for your API account if the default is unavailable.
 
-## Security
-Never commit `.env`, publish API keys, or put secrets in frontend code. The included `.gitignore` excludes `.env`.
+## Deploy on Render
+1. Push this repository to GitHub.
+2. Sign in to Render and choose **New > Blueprint**.
+3. Select this repository. Render reads `render.yaml`.
+4. In the created service's environment settings, add your private `OPENAI_API_KEY`.
+5. Deploy and open the service URL.
 
-## Roadmap
-- Persistent, user-controlled memory
-- Optional spoken responses and wake-word experience
-- Secure authentication and personal settings
-- Approved integrations for calendar, email, and smart-home services
-- Task confirmation and audit history before external actions
+Do not place API keys in frontend files, commit `.env`, or share keys in chat. The Render blueprint marks the API key as a secret to be entered in the hosting dashboard.
 
-Washington is a software project inspired by fictional AI assistants. It does not have unrestricted access to devices or accounts.
+## Security and limitations
+- The current memory and mission list are local to one browser, not a multi-user cloud database.
+- There is no account login yet. Do not use this version to store confidential information or expose private parent/student records.
+- Browser speech recognition and available voices vary by device and browser; microphone access normally requires HTTPS or localhost.
+- Washington cannot control devices, send messages, access accounts, or perform external actions unless a separately configured and permissioned integration is added. It must not claim otherwise.
+
+## Next engineering milestones
+- Add authentication and per-user server-side storage before multi-user use.
+- Add separately permissioned calendar, email and device integrations with confirmation and audit logs.
+- Add a dedicated speech service if a consistent, natural male voice is required across devices.
